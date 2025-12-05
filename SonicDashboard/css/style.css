@@ -1,0 +1,98 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #181818;
+    --text-main: #FFFFFF;
+    --text-muted: #B3B3B3;
+    --spotify-green: #1DB954;
+    --border-color: #282828;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+header h1 { font-weight: 600; margin: 0; color: var(--spotify-green); }
+header p { color: var(--text-muted); margin-top: 5px; }
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Layout Grid */
+.row-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 400px;
+}
+
+.row-middle {
+    display: flex;
+    justify-content: center;
+    height: 450px;
+}
+
+#card-overlap {
+    width: 60%; /* Make the middle chart distinct */
+}
+
+/* Slider Controls */
+.controls-container {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    bottom: 20px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    border: 1px solid var(--spotify-green);
+}
+
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 50%;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--spotify-green);
+    cursor: pointer;
+}

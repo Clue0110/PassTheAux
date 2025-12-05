@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic DNA Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load D3 from CDN -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>The Sonic DNA of a Hit Song</h1>
+            <p>Analyzing the audio features of the Global Top 200 (<span id="year-display">2017</span>)</p>
+        </header>
+
+        <!-- TOP ROW: Sweet Spot (Left) & Box Plot (Right) -->
+        <div class="row-top">
+            <div class="card" id="card-sweet-spot">
+                <h3>The "Sweet Spot"</h3>
+                <div id="vis-sweet-spot"></div>
+            </div>
+            <div class="card" id="card-boxplot">
+                <h3>Feature Distributions</h3>
+                <div id="vis-boxplot"></div>
+            </div>
+        </div>
+
+        <!-- MIDDLE ROW: Overlap Chart (Centered) -->
+        <div class="row-middle">
+            <div class="card" id="card-overlap">
+                <h3>Top 10 vs. The Rest (Overlap)</h3>
+                <div id="vis-overlap"></div>
+            </div>
+        </div>
+
+        <!-- BOTTOM ROW: Controls -->
+        <div class="controls-container">
+            <label for="year-slider">Select Year</label>
+            <div class="slider-wrapper">
+                <span>2017</span>
+                <input type="range" id="year-slider" min="2017" max="2021" step="1" value="2017">
+                <span>2021</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Entry Point -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

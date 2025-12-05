@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Song Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load D3 from CDN -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>Simple Song Analyzer</h1>
+            <p>Enter a song ID to see its audio features.</p>
+        </header>
+
+        <!-- CONTROLS -->
+        <div class="controls-container">
+            <div class="search-wrapper">
+                <label for="song-id">Enter Song ID</label>
+                <input type="text" id="song-id" placeholder="Enter a song ID...">
+                <button id="submit-btn">Submit</button>
+            </div>
+            <div class="slider-wrapper">
+                <label for="year-slider">Select Year</label>
+                <span>2017</span>
+                <input type="range" id="year-slider" min="2017" max="2021" step="1" value="2017">
+                <span>2021</span>
+            </div>
+        </div>
+
+        <!-- VISUALIZATION -->
+        <div class="row-top">
+            <div class="card" id="card-sweet-spot">
+                <h3>Vibe Checker</h3>
+                <div id="vis-sweet-spot"></div>
+                <div id="verdict"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Entry Point -->
+    <script type="module" src="js/simpleAnalyzer.js"></script>
+</body>
+</html>

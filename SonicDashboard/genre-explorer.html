@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic DNA: Genre Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        /* Specific overrides for this page */
+        .dashboard-container { max-width: 1000px; }
+        .row-genre { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 500px; }
+        .controls-container { position: sticky; bottom: 20px; background: #181818; padding: 20px; border-radius: 8px; border: 1px solid #333; display: flex; justify-content: center; gap: 15px; align-items: center; z-index: 100;}
+        select { background: #333; color: white; padding: 10px; border: none; border-radius: 4px; font-size: 16px; min-width: 200px; }
+        .nav-link { color: #1DB954; text-decoration: none; margin-bottom: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <a href="index.html" class="nav-link">← Back to Main Dashboard</a>
+
+        <header>
+            <h1>Genre Fingerprint Explorer</h1>
+            <p>Comparing the "Pop Formula" (Left) vs. Specific Genres (Right)</p>
+        </header>
+
+        <div class="row-genre">
+            <!-- LEFT: Top 100 Popular -->
+            <div class="card">
+                <h3>The "Pop Formula" (Top 100)</h3>
+                <div id="vis-popular" style="width: 100%; height: 100%;"></div>
+            </div>
+
+            <!-- RIGHT: Specific Genre -->
+            <div class="card">
+                <h3 id="genre-title">Selected Genre</h3>
+                <div id="vis-genre" style="width: 100%; height: 100%;"></div>
+            </div>
+        </div>
+
+        <div class="controls-container">
+            <label for="genre-select">Select Genre:</label>
+            <select id="genre-select"></select>
+        </div>
+
+
+    </div>
+
+    <script type="module" src="js/genreMain.js"></script>
+</body>
+</html>
